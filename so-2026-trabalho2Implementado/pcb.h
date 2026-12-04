@@ -26,7 +26,8 @@ typedef struct pcb_st{
     uint32_t slice_start_ms;       // Time when the current time slice started
     uint32_t sockfd;               // Socket file descriptor for communication with the application
     uint32_t last_update_time_ms;  // Last time the PCB was updated
-
+    int32_t mlfq_level;            // Nível de prioridade usado pelo MLFQ
+    
     page_info_t requested_pages;   // Pages requested by the application in the current burst
     page_table_t page_table;       // Page table of the application
 } pcb_t;

@@ -1,2 +1,16 @@
 # Com 4 frames/threshold 1: hits na pagina 1 distinguem FIFO de LRU.
 10,0,0,[1,2,3,1,4,1,2,5,1,2,3,4,5]
+
+//tempo do CPU em milisegundos, tempo do bloqueio, prioridade
+
+//Criei este cenário para ver se voltar a usar uma página muda a escolha de quem sai.
+
+# Cenario de localidade: ha paginas pedidas varias vezes, como a 1 e a 2.
+
+./build/ossim --vm FIFO --vpages 5 --pframes 4 --threshold 1
+
+./build/application cenarios/localidade.csv
+
+# Repete acessos a paginas como a 1 e a 2 com apenas 4 frames.
+# Muda so o --vm para comparar que pagina cada algoritmo expulsa.
+// Algoritmos disponíveis em --vm: FIFO, RANDOM, LRU, NRU e CLOCK.

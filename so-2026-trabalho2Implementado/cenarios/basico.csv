@@ -3,3 +3,23 @@
 # tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas] (#pagina positivo: leitura;" #pagina negativo: escrita)"""
 300,50,0,[0,1,-2,3,-4,5,6]
 300,50,0,[7,-8,9,10,-11,12]
+
+//tempo do CPU em milisegundos, tempo do bloqueio, prioridade
+
+// Básico. Usei o cenário fornecido pelo professor para verificar o que acontece quando
+há espaço na RAM para todas as páginas válidas.
+
+# Cenario basico: com 20 lugares na RAM, todas as paginas validas cabem.
+
+./build/ossim --vm FIFO --vpages 30 --pframes 20 --threshold 1
+
+./build/application cenarios/basico.csv
+
+# Testa os primeiros acessos: com 20 frames, todas as paginas validas cabem na RAM.
+# Em todos os algoritmos, ha faltas de pagina sem expulsoes.
+// Algoritmos disponíveis em --vm: FIFO, RANDOM, LRU, NRU e CLOCK.
+
+accesses — quantos pedidos de páginas chegaram ao simulador. Inclui o pedido inválido da página 0.
+faults — quantos pedidos válidos procuraram uma página que estava fora da RAM.
+swap-in — quantas vezes uma página voltou do swap para a RAM.
+swap-out — quantas vezes uma página suja foi guardada no swap ao sair da RAM.

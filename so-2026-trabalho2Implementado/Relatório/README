@@ -1,0 +1,18 @@
+/*
+ * GUIÃO PARA A DEFESA — PAGINAÇÃO
+ *
+ * Uma página é um bloco de memória do processo.
+ * Uma frame é um lugar na RAM onde cabe uma página.
+ * No CSV, 2 significa ler a página 2 e -2 significa escrever na página 2.
+ *
+No localidade.csv, com 4 frames, os pedidos 1, 2, 3, 1, 4
+enchem a RAM. Antes do pedido seguinte, FIFO tira a página 1
+(entrou primeiro) e LRU tira a 2 (último acesso mais antigo).
+Confirmo a página expulsa no campo vpn da linha "evict".
+
+No basico.csv, com 20 frames, há espaço para as páginas válidas.
+Há faltas no primeiro acesso e zero operações de swap.
+
+No escritas.csv, comparo faltas, swap-ins e swap-outs na linha "stats".
+Uma página expulsa com dirty=0 sai sem nova escrita no swap.
+

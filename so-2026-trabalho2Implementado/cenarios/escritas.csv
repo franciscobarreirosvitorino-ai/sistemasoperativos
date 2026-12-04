@@ -1,2 +1,10 @@
-# Reentradas limpas e escritas repetidas: evidencia swap-in e swap-out.
+# Cenario de escritas: mistura leituras, escritas e pedidos repetidos.
+# Permite observar faltas de pagina, swap-ins e swap-outs.
+# Colunas: tempo de CPU, tempo de bloqueio, prioridade, paginas.
+# Numeros negativos representam escritas.
+#
+# Terminal 1: ./build/ossim --sched RR --vm FIFO --vpages 5 --pframes 4 --threshold 1
+# Terminal 2: ./build/application cenarios/escritas.csv
+# Opcoes de --vm: FIFO, RANDOM, LRU, NRU e CLOCK.
+
 10,0,0,[-1,2,3,-4,1,2,-1,5,2,3,1,4,5]

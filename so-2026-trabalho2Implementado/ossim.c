@@ -4,7 +4,7 @@
 #include <signal.h>
 #include <stdlib.h>
 #include <sys/errno.h>
-
+//muda
 #include "scheduler.h"
 #include "virtmem.h"
 #include "msg.h"
@@ -29,40 +29,64 @@ int parse_uint_arg(const char *name, const char *val, int min, int *out) {
     return 0;
 }
 
-int parse_args(int argc, char *argv[], int *vpages, int *pframes, int *threshold) {
+int parse_args(int argc, char *argv[], int *vpages,
+               int *pframes, int *threshold) {
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--vpages") == 0) {
-            if (i + 1 >= argc || parse_uint_arg("--vpages", argv[++i], 1, vpages) < 0) return -1;
-        } else if (strcmp(argv[i], "--pframes") == 0) {
-            if (i + 1 >= argc || parse_uint_arg("--pframes", argv[++i], 1, pframes) < 0) return -1;
-        } else if (strcmp(argv[i], "--threshold") == 0) {
-            if (i + 1 >= argc || parse_uint_arg("--threshold", argv[++i], 0, threshold) < 0) return -1;
-        } else if (strcmp(argv[i], "--vm") == 0) {
-            if (i + 1 >= argc) {
-                fprintf(stderr, "Error: --vm requires a name [FIFO, RANDOM, LRU, NRU, CLOCK]\n");
+            if (i + 1 >= argc ||
+                parse_uint_arg("--vpages", argv[++i], 1, vpages) < 0) {
                 return -1;
             }
-            if (set_eviction_algo(argv[++i]) < 0) {          // B12
-                fprintf(stderr, "Error: invalid / unimplemented eviction algo: %s\n", argv[i]);
+        } else if (strcmp(argv[i], "--pframes") == 0) {
+            if (i + 1 >= argc ||
+                parse_uint_arg("--pframes", argv[++i], 1, pframes) < 0) {
+                return -1;
+            }
+        } else if (strcmp(argv[i], "--threshold") == 0) {
+            if (i + 1 >= argc ||
+                parse_uint_arg("--threshold", argv[++i], 0, threshold) < 0) {
+                return -1;
+            }
+        } else if (strcmp(argv[i], "--vm") == 0) {
+            if (i + 1 >= argc) {
+                fprintf(stderr,
+                        "Error: --vm requires FIFO, RANDOM, LRU, NRU or CLOCK\n");
+                return -1;
+            }
+
+            if (set_eviction_algo(argv[++i]) < 0) {
+                fprintf(stderr,
+                        "Error: invalid eviction algorithm: %s\n", argv[i]);
                 return -1;
             }
         } else if (strcmp(argv[i], "--sched") == 0) {
-            if (i + 1 >= argc || set_sched_algo(argv[++i]) < 0) {
-                fprintf(stderr, "Error: --sched requires FIFO (RR: tarefa opcional)\n");
+            if (i + 1 >= argc) {
+                fprintf(stderr,
+                        "Error: --sched requires FIFO, RR or MLFQ\n");
+                return -1;
+            }
+
+            if (set_sched_algo(argv[++i]) < 0) {
+                fprintf(stderr,
+                        "Error: invalid scheduler: %s\n", argv[i]);
                 return -1;
             }
         } else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: %s [--sched FIFO|RR] [--vpages N] [--pframes N] "
-                   "[--threshold N] [--vm FIFO|RANDOM|LRU|NRU|CLOCK]\n", argv[0]);
+            printf(
+                "Usage: %s [--sched FIFO|RR|MLFQ] "
+                "[--vpages N] [--pframes N] [--threshold N] "
+                "[--vm FIFO|RANDOM|LRU|NRU|CLOCK]\n",
+                argv[0]
+            );
             return 1;
         } else {
-            fprintf(stderr, "Unknown option: %s\nTry --help\n", argv[i]);
+            fprintf(stderr,
+                    "Unknown option: %s\nTry --help\n", argv[i]);
             return -1;
         }
     }
     return 0;
 }
-
 /**
  * Serve the page list of the burst that was just placed on the CPU: for each
  * virtual page, evict if needed and then request it. A negative page id means a
@@ -134,6 +158,7 @@ int main(int argc, char *argv[]) {
         int placed = scheduler(now, &ready_queue, &command_queue, &cpu_task);
         if (placed && cpu_task) {
             handle_pages(cpu_task, frame_table, &swap, min_pages_threshold);
+            cpu_task->requested_pages.count = 0;
         }
         usleep(TICKS_MS * 1000);
     }

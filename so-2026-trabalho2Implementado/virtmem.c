@@ -372,7 +372,7 @@ int init_eviction_arr(array_t *array, int num_pframes) {
 /**
  * FIFO: devolve a frame que está há mais tempo carregada (a da frente) e faz shift.
  */
-int32_t fifo_eviction(array_t *fifo) {
+int32_t fifo_eviction(array_t *fifo) { // FIFO
     if (fifo == NULL || fifo->top < 0) return INVALID_PFN;
     int32_t pfn = fifo->ids[0].pfn;
     for (int i = 1; i <= fifo->top; ++i) {
@@ -442,7 +442,7 @@ static int32_t remove_victim(array_t *a, int index) {
     return pfn;
 }
 
-int32_t random_eviction(array_t *a) {
+int32_t random_eviction(array_t *a) { // RANDOM
     if (!a || a->top < 0) return INVALID_PFN;
     /* Rejeição evita o enviesamento de rand() % n. */
     unsigned n = (unsigned)a->top + 1;
@@ -451,7 +451,7 @@ int32_t random_eviction(array_t *a) {
     return remove_victim(a, (int)(r % n));
 }
 
-int32_t lru_eviction(array_t *a) {
+int32_t lru_eviction(array_t *a) { // LRU
     if (!a || a->top < 0) return INVALID_PFN;
     int victim = 0;
     for (int i = 1; i <= a->top; ++i)
@@ -459,7 +459,7 @@ int32_t lru_eviction(array_t *a) {
     return remove_victim(a, victim);
 }
 
-int32_t nru_eviction(array_t *a) {
+int32_t nru_eviction(array_t *a) { // NRU
     if (!a || a->top < 0) return INVALID_PFN;
     /* Primeiro R=0; se todos R=1, desempate pela ordem de entrada. */
     for (int i = 0; i <= a->top; ++i)
@@ -467,7 +467,7 @@ int32_t nru_eviction(array_t *a) {
     return remove_victim(a, 0);
 }
 
-int32_t clock_eviction(array_t *a) {
+int32_t clock_eviction(array_t *a) { // CLOCK
     if (!a || a->top < 0) return INVALID_PFN;
     for (;;) {
         int i = a->last_index;
