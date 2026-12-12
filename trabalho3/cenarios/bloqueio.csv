@@ -1,0 +1,7 @@
+# Uma aplicacao bloqueia durante 500 ms,
+# deixando os cores a esperar, e depois retoma.
+# bash run_cenario.sh bloqueio FIFO FIFO 2
+# bash run_cenario.sh bloqueio FIFO FIFO 1
+
+100,500,0,[1,-2]
+100,0,0,[1,2]

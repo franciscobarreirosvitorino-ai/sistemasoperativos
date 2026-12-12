@@ -1,0 +1,74 @@
+OSSIM: cores=2 scheduler=RR eviction=LRU vpages=5 pframes=4 threshold=1
+Scheduler server listening on /tmp/scheduler.sock...
+[command_worker] thread=133074174977728 started
+[block_worker] thread=133074166585024 started
+[core_worker 0] thread=133074158192320 started
+[core 0] WAIT_READY
+[core_worker 1] thread=133074149799616 started
+[core 1] WAIT_READY
+[/home/aluno/trabalho3_codex/queue.c:231] [Scheduler] New client connected: fd=4
+[/home/aluno/trabalho3_codex/queue.c:231] [Scheduler] New client connected: fd=5
+[/home/aluno/trabalho3_codex/queue.c:231] [Scheduler] New client connected: fd=6
+[core 0] t=10 pid=1246 START_RUNNING
+VM LRU: evict pfn=0 pid=1246 vpn=1 dirty=1
+[core 1] t=10 pid=1247 START_RUNNING
+VM LRU: evict pfn=1 pid=1246 vpn=2 dirty=1
+VM LRU: evict pfn=2 pid=1246 vpn=3 dirty=1
+VM LRU: evict pfn=3 pid=1246 vpn=4 dirty=1
+VM LRU: evict pfn=0 pid=1246 vpn=5 dirty=1
+VM LRU: evict pfn=1 pid=1247 vpn=1 dirty=1
+[core 0] t=510 pid=1246 PREEMPTED
+[core 0] t=510 pid=1248 START_RUNNING
+VM LRU: evict pfn=2 pid=1247 vpn=2 dirty=1
+VM LRU: evict pfn=3 pid=1247 vpn=3 dirty=1
+VM LRU: evict pfn=0 pid=1247 vpn=4 dirty=1
+VM LRU: evict pfn=1 pid=1247 vpn=5 dirty=1
+VM LRU: evict pfn=2 pid=1248 vpn=5 dirty=1
+[core 1] t=519 pid=1247 PREEMPTED
+[core 1] t=519 pid=1246 START_RUNNING
+[core 0] t=1014 pid=1248 PREEMPTED
+[core 0] t=1014 pid=1247 START_RUNNING
+[core 1] t=1028 pid=1246 PREEMPTED
+[core 1] t=1028 pid=1248 START_RUNNING
+[core 0] t=1514 pid=1247 PREEMPTED
+[core 0] t=1514 pid=1246 START_RUNNING
+[core 1] t=1525 pid=1248 STOP_RUNNING
+[core 1] t=1525 pid=1247 START_RUNNING
+[command_worker] t=1526 pid=1248 BLOCK duration=50
+[block_worker] t=1579 pid=1248 BLOCK_DONE
+[core 1] t=1618 pid=1247 STOP_RUNNING
+[core 1] t=1618 pid=1248 START_RUNNING
+VM LRU: evict pfn=3 pid=1248 vpn=4 dirty=1
+VM LRU: evict pfn=0 pid=1248 vpn=3 dirty=1
+[command_worker] t=1621 pid=1247 BLOCK duration=150
+[core 0] t=1712 pid=1246 STOP_RUNNING
+[command_worker] t=1715 pid=1246 BLOCK duration=100
+[core 0] WAIT_READY
+[block_worker] t=1777 pid=1247 BLOCK_DONE
+[core 0] t=1779 pid=1247 START_RUNNING
+VM LRU: evict pfn=1 pid=1248 vpn=2 dirty=1
+VM LRU: evict pfn=2 pid=1248 vpn=1 dirty=1
+VM LRU: evict pfn=3 pid=1248 vpn=4 dirty=1
+[block_worker] t=1819 pid=1246 BLOCK_DONE
+[core 1] t=1925 pid=1248 STOP_RUNNING
+[core 1] t=1925 pid=1246 START_RUNNING
+VM LRU: evict pfn=0 pid=1248 vpn=5 dirty=0
+VM LRU: evict pfn=1 pid=1247 vpn=2 dirty=0
+VM LRU: evict pfn=2 pid=1247 vpn=4 dirty=0
+[/home/aluno/trabalho3_codex/queue.c:281] Connection closed by client (fd=6)
+Process 1248 terminated: freed 0 pframes from RAM, 5 vpages from swap
+LRU stats: accesses=24 faults=23 swap-in=8 swap-out=16 fault-rate=0.958 [global]
+[core 0] t=2080 pid=1247 STOP_RUNNING
+[/home/aluno/trabalho3_codex/queue.c:281] Connection closed by client (fd=5)
+Process 1247 terminated: freed 1 pframes from RAM, 5 vpages from swap
+LRU stats: accesses=24 faults=23 swap-in=8 swap-out=16 fault-rate=0.958 [global]
+[core 0] WAIT_READY
+[core 1] t=2226 pid=1246 STOP_RUNNING
+[/home/aluno/trabalho3_codex/queue.c:281] Connection closed by client (fd=4)
+Process 1246 terminated: freed 3 pframes from RAM, 5 vpages from swap
+LRU stats: accesses=24 faults=23 swap-in=8 swap-out=16 fault-rate=0.958 [global]
+[core 1] WAIT_READY
+[core_worker 0] stopped
+[core_worker 1] stopped
+[main] All worker threads joined. Shutdown complete.
+Saidas das aplicacoes em logs/app_a.log, logs/app_b.log e logs/app_c.log.

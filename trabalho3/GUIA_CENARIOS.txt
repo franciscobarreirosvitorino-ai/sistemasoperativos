@@ -1,0 +1,91 @@
+CENARIOS PARA DEMONSTRAR O TRABALHO 3
+
+O enunciado pede varias aplicacoes em simultaneo, combinacoes dos algoritmos,
+decisoes de escalonamento e memoria e evidencia das threads e sincronizacao.
+Os testes abaixo escolhem sequencias curtas para observar esses comportamentos.
+
+PREPARACAO
+Na pasta do projeto no terminal do DOLOS:
+cmake -S . -B build && cmake --build build
+Terminar outro simulador que esteja aberto antes de executar os scripts.
+
+COMO ESCOLHER O TESTE
+bash run_cenario.sh cenario escalonador memoria cores
+Escalonador: FIFO, RR ou MLFQ.
+Memoria: FIFO, RANDOM, LRU, NRU ou CLOCK.
+Todas as execucoes usam 5 paginas virtuais, 4 frames e threshold 1.
+
+1. CONCORRENTE — TRES APLICACOES E VARIOS CORES
+Ficheiros: concorrente_a.csv, concorrente_b.csv, concorrente_c.csv.
+Cada aplicacao tem um burst longo, um bloqueio e um burst de 300 ms.
+A pede 1200+300 ms de CPU, B pede 1100+300 e C pede 1000+300.
+Juntas fazem 24 pedidos de paginas, tratados uma vez por burst.
+
+Comparar um e dois cores mantendo os algoritmos:
+bash run_cenario.sh concorrente FIFO FIFO 1
+bash run_cenario.sh concorrente FIFO FIFO 2
+Com um core, os bursts executam em sequencia. Com dois, procurar dois
+START_RUNNING em cores diferentes antes do primeiro STOP_RUNNING.
+FIFO permite que cada burst termine sem PREEMPTED.
+
+Mostrar RR e MLFQ com memoria partilhada:
+bash run_cenario.sh concorrente RR LRU 2
+bash run_cenario.sh concorrente MLFQ CLOCK 2
+No RR, procurar PREEMPTED ao fim de cerca de 500 ms de cada fatia.
+No MLFQ, procurar level=0, PREEMPTED level=1 e PREEMPTED level=2.
+BLOCK e BLOCK_DONE mostram a thread dos bloqueios enquanto outros executam.
+
+2. MEMORIA — SEGUIR A PRIMEIRA VITIMA
+Ficheiro: memoria.csv. Uma aplicacao, 13 pedidos de paginas.
+bash run_cenario.sh memoria FIFO FIFO 1
+bash run_cenario.sh memoria FIFO LRU 1
+bash run_cenario.sh memoria FIFO NRU 1
+bash run_cenario.sh memoria FIFO CLOCK 1
+bash run_cenario.sh memoria FIFO RANDOM 1
+Primeira vitima: FIFO=1, LRU=2, NRU=1, CLOCK=1. RANDOM pode escolher 1 a 4.
+Os primeiros pedidos sao 1,2,3,1,4. A 1 entrou primeiro mas foi usada de novo.
+No pedido seguinte, a RAM esta cheia. O simulador liberta uma frame antes
+de procurar a pagina pedida. O NRU tem os bits de 1,2,3 a zero e o de 4 a um.
+O CLOCK tem os quatro bits a um, limpa-os numa volta e escolhe a pagina 1.
+O -2 do setimo pedido representa uma escrita, permitindo observar dirty.
+Podes trocar o escalonador tambem. Este burst dura 100 ms e acaba antes
+da fatia de 500 ms, permitindo observar a memoria com uma sequencia pequena.
+
+3. BLOQUEIO — ESPERAR E ACORDAR
+Ficheiro: bloqueio.csv. Uma aplicacao e dois bursts de 100 ms.
+bash run_cenario.sh bloqueio FIFO FIFO 2
+Entre os bursts ha um bloqueio de 500 ms, com os cores sem trabalho pronto.
+Observar STOP_RUNNING, BLOCK, WAIT_READY, BLOCK_DONE e outro START_RUNNING.
+O block_worker envia DONE quando termina o bloqueio. A aplicacao envia entao
+o novo RUN, o command_worker coloca-o na ready_queue e assinala a condicao.
+Um core acorda e retoma o processo. O numero do core pode mudar.
+Este caso tem 4 acessos de memoria e permite discutir pthread_cond_wait.
+
+4. MLFQ — PROMOCAO DE PRIORIDADES
+Ficheiros: mlfq_a.csv e mlfq_b.csv, cada um com 3200 ms de CPU.
+bash run_cenario.sh mlfq MLFQ FIFO 1
+Com um core, ha 6400 ms de CPU e processos a esperar quando passam 5 s.
+Observar PREEMPTED level=1, level=2, MLFQ_BOOST e uma nova selecao
+START_RUNNING level=0 depois do boost. A promocao afeta processos em espera.
+As fatias continuam a ser de 500 ms nos tres niveis, como no Trabalho 1.
+Este teste tem 4 acessos de paginas e demora cerca de 6,5 segundos.
+
+RESULTADOS E LOGS
+Cada execucao cria uma pasta diferente, indicada no fim da saida.
+Por exemplo: logs/memoria-FIFO-LRU-1-XXXXXX/.
+ossim.log guarda o simulador; os outros logs guardam cada aplicacao.
+Os tempos, os PIDs e a ordem de atribuicao aos cores podem variar.
+As estatisticas [global] sao acumuladas de todas as aplicacoes da execucao.
+Com varias aplicacoes, a ordem de acessos e os totais de faltas e swap podem variar.
+No codigo herdado, uma pagina nova entra suja mesmo quando o acesso e leitura.
+Uma pagina recuperada do swap entra limpa e volta a ficar suja se for escrita.
+
+VALIDACAO AUTOMATICA
+bash validar_cenarios.sh
+bash validar_concorrencia.sh
+O primeiro testa os novos casos, incluindo as 15 combinacoes na sequencia
+de memoria. O segundo testa as 15 combinacoes com tres aplicacoes e dois cores,
+alem de um caso com um core e outro com tres cores.
+
+O periodo do boost e os valores dos cenarios foram escolhas para facilitar
+a demonstracao da implementacao. O enunciado nao fixa estes tempos.

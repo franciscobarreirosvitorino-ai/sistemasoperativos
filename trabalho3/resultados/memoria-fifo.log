@@ -1,0 +1,22 @@
+OSSIM: cores=1 scheduler=FIFO eviction=FIFO vpages=5 pframes=4 threshold=1
+Scheduler server listening on /tmp/scheduler.sock...
+[command_worker] thread=129031477470912 started
+[block_worker] thread=129031469078208 started
+[core_worker 0] thread=129031460685504 started
+[core 0] WAIT_READY
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:231] [Scheduler] New client connected: fd=4
+[core 0] t=83 pid=2156 START_RUNNING
+VM FIFO: evict pfn=0 pid=2156 vpn=1 dirty=1
+VM FIFO: evict pfn=1 pid=2156 vpn=2 dirty=1
+VM FIFO: evict pfn=2 pid=2156 vpn=3 dirty=1
+VM FIFO: evict pfn=3 pid=2156 vpn=4 dirty=1
+VM FIFO: evict pfn=0 pid=2156 vpn=1 dirty=0
+VM FIFO: evict pfn=1 pid=2156 vpn=2 dirty=1
+[core 0] t=186 pid=2156 STOP_RUNNING
+[core 0] WAIT_READY
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:281] Connection closed by client (fd=4)
+Process 2156 terminated: freed 3 pframes from RAM, 4 vpages from swap
+FIFO stats: accesses=13 faults=9 swap-in=4 swap-out=5 fault-rate=0.692 [global]
+[core_worker 0] stopped
+[main] All worker threads joined. Shutdown complete.
+Registos deste teste em logs/memoria-FIFO-FIFO-1-fGOZii/

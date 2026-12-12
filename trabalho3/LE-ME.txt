@@ -1,0 +1,86 @@
+TRABALHO 3 — SIMULADOR CONCORRENTE
+
+Abrir esta pasta como projeto no CLion e usar a toolchain Linux do DOLOS.
+No terminal do DOLOS, entrar na pasta para onde este projeto foi enviado.
+
+COMPILAR
+cmake -S . -B build
+cmake --build build
+
+PRIMEIRA DEMONSTRACAO, NUM SO TERMINAL
+bash run_concorrente.sh RR LRU 2
+
+O script arranca o simulador com dois cores, tres aplicacoes em simultaneo
+e termina o simulador depois das aplicacoes. Cada teste guarda as saidas
+numa pasta propria dentro de logs/, indicada no fim da execucao.
+Usar apenas um simulador de cada vez porque partilham /tmp/scheduler.sock.
+
+OUTRAS COMBINACOES
+bash run_concorrente.sh FIFO FIFO 1
+bash run_concorrente.sh MLFQ CLOCK 2
+
+NOVOS CENARIOS SIMPLES
+bash run_cenario.sh memoria FIFO LRU 1
+bash run_cenario.sh bloqueio FIFO FIFO 2
+bash run_cenario.sh mlfq MLFQ FIFO 1
+Ver GUIA_CENARIOS.txt para os objetivos, comandos e resultados esperados.
+
+As opcoes do script sao, por ordem, escalonador, memoria e numero de cores.
+Escalonadores disponiveis: FIFO, RR, MLFQ.
+Algoritmos de memoria disponiveis: FIFO, RANDOM, LRU, NRU, CLOCK.
+
+EXECUCAO MANUAL
+No terminal 1, manter este comando a correr:
+./build/ossim --cores 2 --sched RR --vm LRU --vpages 5 --pframes 4 --threshold 1
+
+No terminal 2, na mesma pasta:
+./build/application cenarios/concorrente_a.csv &
+./build/application cenarios/concorrente_b.csv &
+./build/application cenarios/concorrente_c.csv &
+wait
+
+Depois de as aplicacoes terminarem, Ctrl+C no terminal 1 termina as threads.
+
+LER A SAIDA
+core_worker 0 e core_worker 1 sao duas threads, cada uma com o seu core.
+START_RUNNING indica qual processo comecou a executar naquele core.
+PREEMPTED indica que o RR ou MLFQ interrompeu o processo ao esgotar a fatia.
+STOP_RUNNING indica o fim do burst de CPU.
+BLOCK e BLOCK_DONE mostram o inicio e fim do tempo de bloqueio.
+WAIT_READY indica que o core vai esperar na variavel de condicao.
+evict mostra uma decisao de substituicao de pagina.
+Os IDs dos processos, threads e a ordem de atribuicao aos cores podem variar.
+Os contadores stats marcados [global] sao acumulados de todas as aplicacoes
+desde o arranque do simulador. A contagem final destes tres cenarios tem
+24 acessos (8 por aplicacao), mesmo com interrupcoes e retomas.
+
+ONDE ESTA O CODIGO
+ossim.c: main cria as threads com pthread_create e termina-as com pthread_join.
+ossim.c: core_worker, command_worker e block_worker sao as tres rotinas.
+ossim.c: sim.mutex protege filas, processos, escalonador e memoria partilhada.
+ossim.c: ready_changed e a condicao usada pelos cores quando falta trabalho.
+O mutex e libertado durante a espera e durante a simulacao do tempo de CPU.
+queue.c: recebe comandos, conserva mensagens parciais e trata bloqueios.
+scheduler.c: FIFO, RR e MLFQ, com uma fila partilhada de processos prontos.
+MLFQ usa tres niveis, fatias de 500 ms e boost das filas em espera a cada 5 s,
+mantendo as regras do Trabalho 1. Os identificadores OSSIM_FIFO, OSSIM_RR e
+OSSIM_MLFQ evitam conflitos com nomes definidos pela biblioteca pthread.
+virtmem.c: algoritmos de memoria do Trabalho 2, protegidos pelo mutex.
+Uma lista de paginas e tratada uma vez por burst, mesmo com preempcao.
+
+TESTES
+ctest --test-dir build --output-on-failure
+bash validar_concorrencia.sh
+bash validar_cenarios.sh
+
+validar_concorrencia.sh testa as 15 combinacoes com dois cores e mais dois casos
+com um e tres cores. Verifica processos exclusivos por core, execucao
+sobreposta, bloqueios, preempcao, 24 acessos e terminacao das threads.
+validar_cenarios.sh testa a primeira vitima de memoria, espera e retoma
+apos um bloqueio e a promocao das filas do MLFQ apos cinco segundos.
+
+GERAR ZIP DO CODIGO
+cmake --build build --target archive
+
+Esta pasta contem o codigo e demonstracoes. O relatorio pedido pelo professor
+ainda deve ser escrito e deve justificar as threads e a sincronizacao.

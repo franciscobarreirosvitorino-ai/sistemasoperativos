@@ -1,0 +1,47 @@
+OSSIM: cores=1 scheduler=MLFQ eviction=FIFO vpages=5 pframes=4 threshold=1
+Scheduler server listening on /tmp/scheduler.sock...
+[command_worker] thread=137111241590464 started
+[block_worker] thread=137111233197760 started
+[core_worker 0] thread=137111224805056 started
+[core 0] WAIT_READY
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:231] [Scheduler] New client connected: fd=4
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:231] [Scheduler] New client connected: fd=5
+[core 0] t=10 pid=2551 START_RUNNING level=0
+[core 0] t=510 pid=2551 PREEMPTED level=1
+[core 0] t=510 pid=2553 START_RUNNING level=0
+[core 0] t=1019 pid=2553 PREEMPTED level=1
+[core 0] t=1019 pid=2551 START_RUNNING level=1
+[core 0] t=1529 pid=2551 PREEMPTED level=2
+[core 0] t=1529 pid=2553 START_RUNNING level=1
+[core 0] t=2034 pid=2553 PREEMPTED level=2
+[core 0] t=2034 pid=2551 START_RUNNING level=2
+[core 0] t=2543 pid=2551 PREEMPTED level=2
+[core 0] t=2543 pid=2553 START_RUNNING level=2
+[core 0] t=3050 pid=2553 PREEMPTED level=2
+[core 0] t=3050 pid=2551 START_RUNNING level=2
+[core 0] t=3557 pid=2551 PREEMPTED level=2
+[core 0] t=3557 pid=2553 START_RUNNING level=2
+[core 0] t=4067 pid=2553 PREEMPTED level=2
+[core 0] t=4067 pid=2551 START_RUNNING level=2
+[core 0] t=4572 pid=2551 PREEMPTED level=2
+[core 0] t=4572 pid=2553 START_RUNNING level=2
+[scheduler] t=5010 MLFQ_BOOST waiting processes -> level 0
+[core 0] t=5073 pid=2553 PREEMPTED level=2
+[core 0] t=5073 pid=2551 START_RUNNING level=0
+[core 0] t=5580 pid=2551 PREEMPTED level=1
+[core 0] t=5580 pid=2551 START_RUNNING level=1
+[core 0] t=5745 pid=2551 STOP_RUNNING
+[core 0] t=5745 pid=2553 START_RUNNING level=2
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:281] Connection closed by client (fd=4)
+Process 2551 terminated: freed 2 pframes from RAM, 0 vpages from swap
+FIFO stats: accesses=4 faults=4 swap-in=0 swap-out=0 fault-rate=1.000 [global]
+[core 0] t=6247 pid=2553 PREEMPTED level=2
+[core 0] t=6247 pid=2553 START_RUNNING level=2
+[core 0] t=6414 pid=2553 STOP_RUNNING
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:281] Connection closed by client (fd=5)
+Process 2553 terminated: freed 2 pframes from RAM, 0 vpages from swap
+FIFO stats: accesses=4 faults=4 swap-in=0 swap-out=0 fault-rate=1.000 [global]
+[core 0] WAIT_READY
+[core_worker 0] stopped
+[main] All worker threads joined. Shutdown complete.
+Registos deste teste em logs/mlfq-MLFQ-FIFO-1-mTcXnj/

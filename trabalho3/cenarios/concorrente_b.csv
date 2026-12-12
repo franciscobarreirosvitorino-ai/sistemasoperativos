@@ -1,0 +1,10 @@
+# Aplicacao B: 1100 ms de CPU, 150 ms de bloqueio e mais 300 ms.
+# Corre com A e C para testar os cores e o escalonamento.
+#
+# bash run_cenario.sh concorrente FIFO FIFO 1
+# bash run_cenario.sh concorrente FIFO FIFO 2
+# bash run_cenario.sh concorrente RR LRU 2
+# bash run_cenario.sh concorrente MLFQ CLOCK 2
+
+1100,150,0,[-1,2,3,-4,5]
+300,0,0,[2,4,5]

@@ -1,0 +1,9 @@
+# Uma aplicacao repete leituras e escritas com poucas frames para comparar as paginas expulsas pelos algoritmos de memoria.
+#
+# bash run_cenario.sh memoria FIFO FIFO 1
+# bash run_cenario.sh memoria FIFO RANDOM 1
+# bash run_cenario.sh memoria FIFO LRU 1
+# bash run_cenario.sh memoria FIFO NRU 1
+# bash run_cenario.sh memoria FIFO CLOCK 1
+
+100,0,0,[1,2,3,1,4,1,-2,5,1,2,3,4,5]

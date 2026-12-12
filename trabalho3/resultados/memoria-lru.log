@@ -1,0 +1,21 @@
+OSSIM: cores=1 scheduler=FIFO eviction=LRU vpages=5 pframes=4 threshold=1
+Scheduler server listening on /tmp/scheduler.sock...
+[command_worker] thread=135992230340288 started
+[block_worker] thread=135992221947584 started
+[core_worker 0] thread=135992213554880 started
+[core 0] WAIT_READY
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:231] [Scheduler] New client connected: fd=4
+[core 0] t=20 pid=2211 START_RUNNING
+VM LRU: evict pfn=1 pid=2211 vpn=2 dirty=1
+VM LRU: evict pfn=2 pid=2211 vpn=3 dirty=1
+VM LRU: evict pfn=3 pid=2211 vpn=4 dirty=1
+VM LRU: evict pfn=2 pid=2211 vpn=5 dirty=1
+VM LRU: evict pfn=0 pid=2211 vpn=1 dirty=1
+[core 0] t=122 pid=2211 STOP_RUNNING
+[/home/aluno/tmp/tmp.UKsGzJaB9N/trabalho3/queue.c:281] Connection closed by client (fd=4)
+Process 2211 terminated: freed 4 pframes from RAM, 5 vpages from swap
+LRU stats: accesses=13 faults=9 swap-in=4 swap-out=5 fault-rate=0.692 [global]
+[core 0] WAIT_READY
+[core_worker 0] stopped
+[main] All worker threads joined. Shutdown complete.
+Registos deste teste em logs/memoria-FIFO-LRU-1-lnmuRp/

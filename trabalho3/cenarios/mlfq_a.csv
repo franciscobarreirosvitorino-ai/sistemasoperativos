@@ -1,0 +1,6 @@
+# Aplicacao A com 3200 ms de CPU.
+# Corre com B num core para mostrar mudancas de nivel e a promocao do MLFQ apos 5 segundos.
+#
+# bash run_cenario.sh mlfq MLFQ FIFO 1
+
+3200,0,0,[1,-2]
